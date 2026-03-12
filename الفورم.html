@@ -2,12 +2,22 @@
 <html lang="ar">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>تأكيد الطلب المتكامل</title>
+    <!-- استيراد خط Cairo بوزن 900 (الأثخن) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@900&display=swap" rel="stylesheet">
     <style>
         /* الثيم الموحد مع أنيميشن كامل لجميع العناصر */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
         body{
-            font-family: Arial, sans-serif;
+            /* خط Cairo بوزن 900 (أعرض بكثير) */
+            font-family: 'Cairo', sans-serif;
             background: linear-gradient(145deg, #0d0d0d, #1a1a1a);
             color:#fff;
             display:flex;
@@ -15,77 +25,115 @@
             align-items:center;
             min-height:100vh;
             margin:0;
-            padding:20px 0;
+            padding:10px 0;
         }
         .container{
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            padding:30px;
+            padding:3px 8px 5px 8px;
             border-radius:20px;
-            width:360px;
+            width:330px; /* تعيين العرض إلى 330px */
             box-shadow:0 0 25px rgba(0,0,0,0.5);
             border:1px solid rgba(255,255,255,0.15);
             transition: transform 0.3s ease;
         }
         .container:hover{ transform: scale(1.02); }
-        h2{ text-align:center; margin-bottom:25px; font-size:22px; color:#fff; }
+        h2{ 
+            text-align:center; 
+            margin-top: 0px;
+            margin-bottom:5px; 
+            font-size:18px;
+            color:#fff; 
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            font-family: 'Cairo', sans-serif;
+        }
 
-        /* شبكة الحقول الأساسية (8 حقول) */
+        /* شبكة الحقول الأساسية */
         .form-grid{
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 8px;
+            gap: 4px 5px;
+            margin-bottom: 2px;
+            direction: rtl;
         }
-        /* تصميم موحد لجميع حقول الإدخال مع أنيميشن */
+        /* تصميم موحد لجميع حقول الإدخال (ما عدا التفاصيل) */
         .form-grid input,
-        .form-grid textarea,
-        .sizes-grid input {
+        .form-grid textarea:not(.large-detail),
+        .sizes-grid input,
+        .sizes-grid textarea:not(.large-detail) {
             width:100%;
-            padding:10px;
+            padding:6px 6px;      
+            margin:0;
+            border:none;
+            border-radius:8px;     
+            background: rgba(255,255,255,0.1);
+            color:#fff;
+            font-size:10px;        /* حجم النص كما هو */
+            font-weight: 900;      /* أثخن وزن */
+            letter-spacing: -0.1px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            direction: rtl;
+            text-align: right;
+            resize: none;
+            line-height: 1.4;       
+            overflow: hidden;
+            -webkit-appearance: none;
+            appearance: none;
+            font-family: 'Cairo', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            height: 42px;
+        }
+
+        /* استثناء لحقل "رقم الثوب" - إزالة padding الجانبي بالكامل مع مسافة بادئة بسيطة */
+        input[name="form_number"] {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: -0.1px;
+            padding: 5px 0px 5px 0px; /* padding أفقي صفر */
+            line-height: 1.5;
+            height: 42px;
+            font-family: 'Cairo', sans-serif;
+            text-indent: 2px; /* مسافة بادئة بسيطة */
+        }
+
+        /* خانتا التفاصيل (مكبرة قليلاً) */
+        textarea.large-detail {
+            width:100%;
+            padding:8px 8px;
             margin:0;
             border:none;
             border-radius:8px;
             background: rgba(255,255,255,0.1);
             color:#fff;
-            font-size:16px;
-            font-weight:500;
-            letter-spacing:0.5px;
+            font-size:10px;           /* نفس حجم النص */
+            font-weight: 900;
+            letter-spacing: -0.1px;
             transition: all 0.3s ease;
             box-sizing: border-box;
             direction: rtl;
             text-align: right;
-            height: 40px;
+            line-height: 1.5;
+            font-family: 'Cairo', sans-serif;
+            -webkit-font-smoothing: antialiased;
             resize: none;
-            line-height: 1.4;
             overflow: hidden;
-        }
-
-        /* استثناء لحقل "رقم الثوب" لضمان بقاء النص بالكامل داخل الخانة */
-        input[name="form_number"] {
-            font-size: 16px;
-            letter-spacing: normal;
-            padding: 6px 10px;
-            line-height: 1.6;
-        }
-
-        /* استثناء لباقي الحقول الطويلة */
-        input[name="biceps_circumference"],
-        textarea[name="details"] {
-            font-size: 14px;
-            letter-spacing: normal;
+            height: 55px;
+            min-height: 55px;
+            max-height: 55px;
         }
 
         /* تأثير focus الموحد */
         .form-grid input:focus,
         .form-grid textarea:focus,
-        .sizes-grid input:focus {
-            background: rgba(255,255,255,0.2);
-            transform: scale(1.03);
-            box-shadow: 0 0 10px rgba(255,255,255,0.2);
-            outline:none;
-            height: 40px;
+        .sizes-grid input:focus,
+        .sizes-grid textarea:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            outline: none;
         }
 
         /* إخفاء أزرار السبين للأرقام */
@@ -96,141 +144,102 @@
         }
         input[type=number] { -moz-appearance: textfield; }
 
-        /* الصورة - بدون أي أشرطة تمرير */
-        .model-preview{
-            display:block;
-            margin:0 auto 20px auto;
-            border-radius:12px;
-            border:1px solid rgba(255,255,255,0.3);
-            transition: transform 0.2s ease, box-shadow 0.4s ease;
-            cursor: pointer;
-            max-width:100%;
-            height:auto;
-            will-change: transform;
-            transform-origin: bottom center;
-        }
-        .model-preview:active{
-            transform: scale(1.05);
-            box-shadow:0 0 25px rgba(255,255,255,0.5);
-        }
-
-        /* تنسيقات شريط التكبير */
-        .zoom-control {
-            margin: 15px 0 25px 0;
-            text-align: center;
-            direction: rtl;
-        }
-        .zoom-label {
-            display: block;
-            font-size: 15px;
-            font-weight: bold;
-            margin-bottom: 16px;
-            color: #fff;
-        }
-
-        /* شريط التمرير المخصص مع أنيميشن للكرة */
-        .custom-slider {
-            position: relative;
-            width: 100%;
-            height: 6px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 10px;
-            cursor: pointer;
-            direction: ltr;
+        /* عنوان كم مقاسك؟ */
+        .sizes-title{ 
             margin-top: 8px;
+            margin-bottom: 6px; 
+            font-size:12px;        
+            font-weight: 900; 
+            text-align:center; 
+            color: #fff;
+            letter-spacing: -0.2px;
+            font-family: 'Cairo', sans-serif;
         }
-
-        /* كرة السحب - قابلة للتفاعل ولها أنيميشن */
-        .slider-thumb {
-            position: absolute;
-            width: 32px;
-            height: 32px;
-            background: #fff;
-            border-radius: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            box-shadow: 0 0 8px rgba(255,255,255,0.5);
-            transition: all 0.2s ease;
-            cursor: pointer;
-            will-change: transform;
-        }
-
-        /* تأثير hover على الكرة */
-        .slider-thumb:hover {
-            transform: translate(-50%, -50%) scale(1.15);
-            background: #28a745;
-            box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
-        }
-
-        /* تأثير عند السحب (active) أو عند إضافة كلاس dragging */
-        .slider-thumb:active,
-        .slider-thumb.dragging {
-            transform: translate(-50%, -50%) scale(1.1);
-            background: #1e7e34;
-            box-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(40, 167, 69, 0.6);
-        }
-
-        .sizes-title{ margin-top:15px; margin-bottom:10px; font-size:16px; font-weight:bold; text-align:center; }
+        
+        /* شبكة المقاسات */
         .sizes-grid{ 
             display:grid; 
             grid-template-columns: 1fr 1fr; 
-            gap:8px; 
-            margin-top: 8px;
+            gap: 4px 5px;
+            margin-top: 0px;
+            margin-bottom: 6px;
+            direction: rtl;
+        }
+        /* الحقل الثالث (تفاصيل القياس) سيمتد على عمودين */
+        .full-width {
+            grid-column: span 2;
         }
 
-        .buttons{ display:flex; justify-content:space-between; margin-top:20px; }
+        .buttons{ display:flex; justify-content:space-between; margin-top: 10px; }
         button{
-            width:48%; padding:12px; border:none; border-radius:8px;
-            cursor:pointer; font-size:15px; font-weight:bold; transition: all 0.3s ease;
+            width:48%;
+            padding:6px 8px;
+            border:none; 
+            border-radius:8px;   
+            cursor:pointer; 
+            font-size:14px;
+            font-weight: 900;     
+            transition: all 0.3s ease;
+            -webkit-appearance: none;
+            appearance: none;
+            font-family: 'Cairo', sans-serif;
+            letter-spacing: -0.1px;
         }
         button:hover{ transform: scale(1.08); box-shadow:0 0 15px rgba(255,255,255,0.3); }
         .confirm{ background:#28a745; color:#fff; }
         .cancel{ background:#dc3545; color:#fff; }
+        
+        /* تحسين للأيفون */
+        @supports (-webkit-touch-callout: none) {
+            .container {
+                width: 320px; /* تعديل للأيفون ليكون أقل بقليل */
+                padding: 3px 8px 5px 8px;
+            }
+            input, textarea, button {
+                font-size: 11px !important;
+            }
+            textarea.large-detail {
+                font-size: 11px !important;
+            }
+            button {
+                font-size: 15px !important;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h2>بيانات الطلب</h2>
         <form id="orderForm">
-            <!-- شبكة الحقول الأساسية (8 حقول) -->
+            <!-- شبكة الحقول الأساسية مع الترتيب الجديد -->
             <div class="form-grid">
-                <!-- العمود الأيمن -->
-                <input type="text" name="country" placeholder="الدولة" required>
+                <!-- العمود الأيمن (يظهر أولاً) -->
                 <input type="text" name="name" placeholder="الاسم" required>
-
-                <input type="number" name="quantity" placeholder="كم ثوب تريد" required min="1">
+                <input type="tel" name="phone" placeholder="رقم هاتف آخر" required inputmode="numeric" pattern="\d*">
+                <input type="tel" name="alternate_phone" placeholder="رقم الهاتف" inputmode="numeric" pattern="\d*">
+                
+                <!-- العمود الأيسر (يظهر ثانياً) -->
+                <input type="tel" name="quantity" placeholder="كم ثوب تريد؟" required inputmode="numeric" pattern="\d*">
                 <input type="text" name="governorate" placeholder="المحافظة" required>
-
-                <input type="tel" name="phone" placeholder="رقم هاتف آخر" required>
-                <textarea name="details" placeholder="تفاصيل العنوان"></textarea>
-
-                <!-- تم تغيير placeholder إلى "رقم الثوب" -->
-                <input type="text" name="form_number" placeholder="رقم الثوب" required>
-                <input type="tel" name="alternate_phone" placeholder="رقم الهاتف">
+                <input type="tel" name="form_number" placeholder="رقم الثوب الذي تريدة؟" required inputmode="numeric" pattern="\d*">
+                
+                <!-- تفاصيل العنوان (مكبرة قليلاً) - تمتد على عمودين -->
+                <textarea name="details" placeholder="تفاصيل اخري للعنوان" class="full-width large-detail" style="grid-column: span 2;"></textarea>
             </div>
 
-            <div class="sizes-title">(سم) طريقة القياس</div>
-            <img src="WhatsApp Image 2026-03-04 at 12.46.55 PM.jpeg" class="model-preview" id="measureImage" alt="طريقة القياس">
+            <!-- عنوان كم مقاسك؟ -->
+            <div class="sizes-title">كم مقاسك ؟</div>
 
-            <!-- عنصر التحكم بالتكبير -->
-            <div class="zoom-control">
-                <span class="zoom-label">تكبير الصور 🔍</span>
-                <div class="custom-slider" id="customSlider">
-                    <div class="slider-thumb" id="sliderThumb"></div>
-                </div>
-            </div>
-
-            <!-- شبكة المقاسات (6 حقول) -->
+            <!-- شبكة القياسات مع الترتيب الجديد -->
             <div class="sizes-grid">
-                <!-- العمود الأيمن -->
-                <input type="number" name="shoulder_width" placeholder="عرض الكتف">
-                <input type="number" name="length_cm" placeholder="الطول">
-
-                <input type="number" name="neck_circumference" placeholder="محيط الرقبة">
-                <input type="number" name="arm_length" placeholder="طول الذراع">
-
-                <input type="number" name="biceps_circumference" placeholder="محيط البايسبس">
-                <input type="number" name="width" placeholder="العرض">
+                <!-- العمود الأيمن (الطول) -->
+                <input type="tel" name="length_cm" placeholder="الطول" inputmode="numeric" pattern="\d*">
+                
+                <!-- العمود الأيسر (الوزن) -->
+                <input type="tel" name="width" placeholder="الوزن" inputmode="numeric" pattern="\d*">
+                
+                <!-- تفاصيل القياس (مكبرة قليلاً) - تمتد على عمودين -->
+                <textarea name="extra_measure_details" placeholder="تفاصيل اخري بالنسبة للقياس.. كرش بايسبس الخ...." class="full-width large-detail" style="grid-column: span 2;"></textarea>
             </div>
 
             <input type="hidden" name="model_image" value="diagram-clean.png">
@@ -243,119 +252,61 @@
     </div>
 
     <script>
-        const img = document.getElementById("measureImage");
-        const slider = document.getElementById("customSlider");
-        const thumb = document.getElementById("sliderThumb");
+        (function() {
+            // معالجة تقديم النموذج مع الحقول المتبقية فقط
+            document.getElementById("orderForm").addEventListener("submit", function(event) {
+                event.preventDefault();
 
-        let isDragging = false;
-        const minZoom = 1;
-        const maxZoom = 1.8;
+                const formData = new FormData(this);
+                let body = "تفاصيل الطلب:\n\n" +
+                    "الاسم: " + (formData.get("name") || "") + "\n" +
+                    "رقم هاتف آخر: " + (formData.get("phone") || "") + "\n" +
+                    "رقم الهاتف: " + (formData.get("alternate_phone") || "") + "\n" +
+                    "كم ثوب تريد؟: " + (formData.get("quantity") || "") + "\n" +
+                    "المحافظة: " + (formData.get("governorate") || "") + "\n" +
+                    "رقم الثوب الذي تريدة؟: " + (formData.get("form_number") || "") + "\n" +
+                    "تفاصيل اخري للعنوان: " + (formData.get("details") || "") + "\n" +
+                    "الطول: " + (formData.get("length_cm") || "") + "\n" +
+                    "الوزن: " + (formData.get("width") || "") + "\n" +
+                    "تفاصيل اخري للقياس (كرش، بايسبس...): " + (formData.get("extra_measure_details") || "");
 
-        function setZoomFromEvent(clientX) {
-            const rect = slider.getBoundingClientRect();
-            let x = clientX - rect.left;
-            x = Math.max(0, Math.min(x, rect.width));
-            const percentage = x / rect.width;
-            const zoomValue = minZoom + (maxZoom - minZoom) * percentage;
-            thumb.style.left = percentage * 100 + "%";
-            img.style.transform = `scale(${zoomValue})`;
+                let encodedMessage = encodeURIComponent(body);
+                let isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+                           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-            if (percentage >= 0.99) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
+                if (isIOS) {
+                    window.location.href = "https://wa.me/201061720462?text=" + encodedMessage;
+                    setTimeout(() => {
+                        if (window.history.length > 1) {
+                            window.history.back();
+                        } else {
+                            window.close();
+                        }
+                    }, 2000);
+                } else {
+                    if (navigator.userAgent.toLowerCase().includes("windows") || 
+                        navigator.userAgent.toLowerCase().includes("mac")) {
+                        window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" 
+                            + encodeURIComponent("elansarialansary@gmail.com") 
+                            + "&su=" + encodeURIComponent("طلب جديد من الموقع") 
+                            + "&body=" + encodedMessage, "_blank");
+                    } else {
+                        window.open("https://wa.me/201061720462?text=" + encodedMessage, "_blank");
+                    }
+                    setTimeout(() => { window.close(); }, 1500);
+                }
+            });
 
-        function startDrag(e, clientX) {
-            isDragging = true;
-            setZoomFromEvent(clientX);
-            e.preventDefault();
-            thumb.classList.add('dragging');
-            img.style.transition = 'none';
-            thumb.style.transition = 'none';
-        }
+            // زر الإلغاء
+            document.getElementById("cancelBtn").addEventListener("click", function() {
+                if (window.history.length > 1) {
+                    window.history.back();
+                } else {
+                    window.close();
+                }
+            });
 
-        function stopDrag() {
-            if (isDragging) {
-                isDragging = false;
-                thumb.classList.remove('dragging');
-                img.style.transition = '';
-                thumb.style.transition = '';
-            }
-        }
-
-        slider.addEventListener("mousedown", (e) => startDrag(e, e.clientX));
-        thumb.addEventListener("mousedown", (e) => startDrag(e, e.clientX));
-
-        window.addEventListener("mousemove", (e) => {
-            if (!isDragging) return;
-            setZoomFromEvent(e.clientX);
-            e.preventDefault();
-        });
-
-        window.addEventListener("mouseup", stopDrag);
-
-        slider.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            startDrag(e, e.touches[0].clientX);
-        }, { passive: false });
-
-        thumb.addEventListener("touchstart", (e) => {
-            e.preventDefault();
-            startDrag(e, e.touches[0].clientX);
-        }, { passive: false });
-
-        window.addEventListener("touchmove", (e) => {
-            if (!isDragging) return;
-            e.preventDefault();
-            setZoomFromEvent(e.touches[0].clientX);
-        }, { passive: false });
-
-        window.addEventListener("touchend", stopDrag);
-        window.addEventListener("touchcancel", stopDrag);
-
-        thumb.style.left = "0%";
-        img.style.transform = "scale(1)";
-
-        document.getElementById("orderForm").addEventListener("submit", function(event){
-            event.preventDefault();
-
-            const formData = new FormData(this);
-            let body = "تفاصيل الطلب:\n\n" +
-                "الاسم: " + formData.get("name") + "\n" +
-                "الدولة: " + formData.get("country") + "\n" +
-                "المحافظة: " + formData.get("governorate") + "\n" +
-                "كم ثوب: " + formData.get("quantity") + "\n" +
-                "تفاصيل العنوان: " + formData.get("details") + "\n" +
-                "رقم هاتف آخر: " + formData.get("phone") + "\n" +
-                "رقم الهاتف: " + formData.get("alternate_phone") + "\n" +
-                "رقم الثوب: " + formData.get("form_number") + "\n" +
-                "عرض الكتف: " + formData.get("shoulder_width") + "\n" +
-                "محيط الرقبة: " + formData.get("neck_circumference") + "\n" +
-                "محيط البايسبس: " + formData.get("biceps_circumference") + "\n" +
-                "الطول: " + formData.get("length_cm") + "\n" +
-                "طول الذراع: " + formData.get("arm_length") + "\n" +
-                "العرض: " + formData.get("width");
-
-            let encodedMessage = encodeURIComponent(body);
-            let userAgent = navigator.userAgent.toLowerCase();
-
-            let link;
-            if (userAgent.includes("windows") || userAgent.includes("mac")) {
-                link = "https://mail.google.com/mail/?view=cm&fs=1&to=" 
-                    + encodeURIComponent("elansarialansary@gmail.com") 
-                    + "&su=" + encodeURIComponent("طلب جديد من الموقع") 
-                    + "&body=" + encodedMessage;
-            } else {
-                link = "https://wa.me/201061720462?text=" + encodedMessage;
-            }
-
-            window.open(link, "_blank", "width=800,height=600");
-            setTimeout(() => { window.close(); }, 1500);
-        });
-
-        document.getElementById("cancelBtn").addEventListener("click", function(){
-            window.close();
-        });
+        })();
     </script>
 </body>
 </html>
